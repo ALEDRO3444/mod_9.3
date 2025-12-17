@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Interactiva Avanzada | DOM</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <h1> <img src="pngwing.com (2).png" width="30"> Galería Interactiva</h1>
+        <p>Proyecto avanzado de manipulación del DOM</p>
+    </header>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar imágenes...">
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="naturaleza">Naturaleza</button>
+            <button class="filter-btn" data-filter="ciudad">Ciudad</button>
+            <button class="filter-btn" data-filter="tecnologia">Tecnología</button>
+            <button class="filter-btn" data-filter="personas">Personas</button>
+        </div>
+
+        <div class="extra-controls">
+            <select id="sortSelect">
+                <option value="az">Ordenar A–Z</option>
+                <option value="za">Ordenar Z–A</option>
+            </select>
+
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="grid">⊞ Grid</button>
+                <button class="view-btn" data-view="list">☰ Lista</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+        Mostrando <strong id="imageCount">0</strong> imágenes
+    </div>
+
+    <!-- GALLERY -->
+    <div class="gallery grid" id="gallery"></div>
+
+    <!-- EMPTY STATE -->
+    <p id="emptyState" class="empty">No se encontraron imágenes 😕</p>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+    <button class="close">&times;</button>
+    <button class="prev">‹</button>
+    <img id="lightboxImg">
+    <button class="next">›</button>
+
+    <div class="info">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxCategory"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
